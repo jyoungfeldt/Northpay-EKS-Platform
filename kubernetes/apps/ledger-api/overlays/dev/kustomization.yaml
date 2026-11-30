@@ -5,7 +5,7 @@ kind: Kustomization
 # CI updates this image tag automatically after a successful build
 images:
 - name: ledger-api
-  newName: 595981720885.dkr.ecr.us-east-1.amazonaws.com/northpay/ledger-api
+  newName: 124215944577.dkr.ecr.us-east-2.amazonaws.com/northpay/ledger-api
   newTag: main
 
 patchesStrategicMerge:
