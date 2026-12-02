@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   terraform:
-    name: Terraform plan / apply
+    name: Terraform plan (apply via launch.sh)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -38,7 +38,11 @@ jobs:
           terraform_version: "1.10.0"
 
       - name: Terraform Init
-        run: terraform init
+        run: |
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          terraform init \
+            -backend-config="bucket=northpay-eks-tfstate-${ACCOUNT_ID}" \
+            -backend-config="region=${{ vars.AWS_REGION }}"
 
       - name: Terraform Format check
         run: terraform fmt -check -recursive
@@ -64,7 +68,3 @@ jobs:
               body: output
             });
 
-      # Apply only on push to main (not on PRs)
-      - name: Terraform Apply
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: terraform apply -auto-approve tfplan
