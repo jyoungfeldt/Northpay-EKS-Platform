@@ -27,8 +27,9 @@ scripts/load-test-results.json
 .idea/
 .vscode/
 
-# Local build tracker (never commit)
-TODO.md
 
 # Saved Terraform plans (contain account-specific data)
 tfplan
+
+# Generated backend config (created by launch.sh)
+backend.hcl
